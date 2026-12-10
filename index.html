@@ -331,6 +331,7 @@
         });
       }
       document.body.innerHTML = data.body;
+      mountIanSuiteChrome({"backUrl": "https://ianyen.net/prototypes/", "backLabel": "Back to Prototypes", "accent": "#689DF6", "tour": "", "hotspot": ""});
       (data.scripts || []).forEach((jsText) => {
         const sc = document.createElement('script');
         if (IS_MODULE) sc.type = 'module';
@@ -339,7 +340,6 @@
       });
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
-        mountIanSuiteChrome({"backUrl": "https://ianyen.net/prototypes/", "backLabel": "Back to Prototypes", "accent": "#689DF6", "tour": "", "hotspot": ""});
       }, 60);
     }
 
@@ -582,6 +582,10 @@
           display: inline-flex;
           align-items: center;
           justify-content: center;
+        }
+        /* Hide All Screens button in top bar */
+        #btn-view-canvas {
+          display: none !important;
         }
       `;
       document.head.appendChild(st);
