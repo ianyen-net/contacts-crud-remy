@@ -552,6 +552,37 @@
           gap: 0 !important;
           font-size: 16px !important;
         }
+        /* Numbered steps (1-5) in Try it card instead of icons */
+        .nt-tips {
+          counter-reset: try-step;
+        }
+        .nt-tips > li {
+          counter-increment: try-step;
+          display: flex !important;
+          align-items: flex-start !important;
+          gap: 10px !important;
+        }
+        .nt-tips > li > .material-symbols-rounded,
+        .nt-tips > li > .material-symbols-outlined,
+        .nt-tips > li > .ms {
+          display: none !important;
+        }
+        .nt-tips > li::before {
+          content: counter(try-step);
+          flex: none;
+          width: 20px;
+          height: 20px;
+          margin-top: 1px;
+          border-radius: 999px;
+          background: rgba(104, 157, 246, 0.16);
+          color: #689DF6;
+          font-family: 'Geist Mono', 'Inter', monospace;
+          font-size: 11px;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
       `;
       document.head.appendChild(st);
 
